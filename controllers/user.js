@@ -19,10 +19,11 @@ async function handleUserLogin(req, res) {
     return res.render("login", {
       error: "Invalid Username and Password",
     });
-  const sessionId = uuidv4();
-  setUser(sessionId, user);
-  res.cookie("uid", sessionId);
-  return res.redirect("/");
+
+  const token = setUser(user);
+  //res.cookie("uid", token);
+  //return res.redirect("/");
+  return res.json({ token });
 }
 
 module.exports = {
